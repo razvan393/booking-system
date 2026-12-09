@@ -1,5 +1,7 @@
-package com.booking.booking;
+package com.booking.repository;
 
+import com.booking.domain.Booking;
+import com.booking.domain.BookingStatus;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.List;

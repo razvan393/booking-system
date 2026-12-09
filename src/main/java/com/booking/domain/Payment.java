@@ -1,6 +1,5 @@
-package com.booking.payment;
+package com.booking.domain;
 
-import com.booking.booking.Booking;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

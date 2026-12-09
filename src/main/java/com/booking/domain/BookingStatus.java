@@ -1,4 +1,4 @@
-package com.booking.booking;
+package com.booking.domain;
 
 public enum BookingStatus {
     PENDING,

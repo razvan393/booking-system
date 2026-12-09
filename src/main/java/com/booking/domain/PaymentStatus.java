@@ -1,4 +1,4 @@
-package com.booking.payment;
+package com.booking.domain;
 
 public enum PaymentStatus {
     PENDING,

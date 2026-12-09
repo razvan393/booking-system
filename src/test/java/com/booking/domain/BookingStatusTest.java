@@ -1,4 +1,4 @@
-package com.booking.booking;
+package com.booking.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

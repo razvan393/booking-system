@@ -1,20 +1,17 @@
-package com.booking.booking;
+package com.booking.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.booking.catalog.ServiceOffering;
-import com.booking.catalog.ServiceOfferingRepository;
-import com.booking.provider.Provider;
-import com.booking.provider.ProviderRepository;
-import com.booking.provider.ProviderStaff;
-import com.booking.provider.ProviderStaffRepository;
-import com.booking.provider.StaffRole;
-import com.booking.provider.WorkingHours;
-import com.booking.provider.WorkingHoursRepository;
-import com.booking.user.User;
-import com.booking.user.UserRepository;
-import com.booking.user.UserRole;
+import com.booking.domain.Booking;
+import com.booking.domain.BookingStatus;
+import com.booking.domain.Provider;
+import com.booking.domain.ProviderStaff;
+import com.booking.domain.ServiceOffering;
+import com.booking.domain.StaffRole;
+import com.booking.domain.User;
+import com.booking.domain.UserRole;
+import com.booking.domain.WorkingHours;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.Instant;
@@ -24,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.test.context.ActiveProfiles;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)

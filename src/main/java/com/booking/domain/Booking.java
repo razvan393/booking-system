@@ -1,9 +1,5 @@
-package com.booking.booking;
+package com.booking.domain;
 
-import com.booking.catalog.ServiceOffering;
-import com.booking.provider.Provider;
-import com.booking.provider.ProviderStaff;
-import com.booking.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

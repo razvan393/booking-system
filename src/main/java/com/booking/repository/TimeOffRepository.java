@@ -1,5 +1,6 @@
-package com.booking.provider;
+package com.booking.repository;
 
+import com.booking.domain.TimeOff;
 import java.time.Instant;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;

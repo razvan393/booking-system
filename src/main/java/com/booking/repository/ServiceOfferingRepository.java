@@ -1,5 +1,6 @@
-package com.booking.catalog;
+package com.booking.repository;
 
+import com.booking.domain.ServiceOffering;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

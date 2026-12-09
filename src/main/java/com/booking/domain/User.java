@@ -1,4 +1,4 @@
-package com.booking.user;
+package com.booking.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

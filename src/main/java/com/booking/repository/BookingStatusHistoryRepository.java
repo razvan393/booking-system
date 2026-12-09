@@ -1,5 +1,6 @@
-package com.booking.booking;
+package com.booking.repository;
 
+import com.booking.domain.BookingStatusHistory;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

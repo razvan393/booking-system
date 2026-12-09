@@ -1,4 +1,4 @@
-package com.booking.provider;
+package com.booking.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;

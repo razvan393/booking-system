@@ -1,4 +1,4 @@
-package com.booking.user;
+package com.booking.domain;
 
 public enum UserRole {
     CUSTOMER,

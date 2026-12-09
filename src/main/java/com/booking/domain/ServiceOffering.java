@@ -1,6 +1,5 @@
-package com.booking.catalog;
+package com.booking.domain;
 
-import com.booking.provider.Provider;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
