@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: booking-system
+
+  # Used when not running via Docker Compose support (e.g. deployed envs).
+  # Override with SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD.
+  datasource:
+    url: jdbc:postgresql://localhost:5432/booking
+    username: booking
+    password: booking
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by Flyway (src/main/resources/db/migration); Hibernate only checks mappings.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  docker:
+    compose:
+      lifecycle-management: start-only
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

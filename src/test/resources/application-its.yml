@@ -1,0 +1,11 @@
+# Profile for integration tests (*IT). Activated by failsafe (spring.profiles.active=its)
+# and by @ActiveProfiles("its") on each IT, so they also run from the IDE.
+# The database is started by docker-maven-plugin on a fixed port: see its.db.* in pom.xml.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:35432/booking_its
+    username: booking
+    password: booking
+  flyway:
+    # Docker runtimes like Colima forward the host port a few seconds after the container is up.
+    connect-retries: 10

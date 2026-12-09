@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.8</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.booking</groupId>
+    <artifactId>booking-system</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>booking-system</name>
+    <description>Booking system</description>
+
+    <properties>
+        <java.version>25</java.version>
+
+        <plugin.docker.version>0.48.1</plugin.docker.version>
+        <docker-image.postgres>postgres:17</docker-image.postgres>
+
+        <!-- Integration-test database, started by docker-maven-plugin (see build section) -->
+        <its.db.port>35432</its.db.port>
+        <its.db.name>booking_its</its.db.name>
+        <its.db.user>booking</its.db.user>
+        <its.db.password>booking</its.db.password>
+
+        <!-- -DskipUT=true skips unit tests (*Test), -DskipIT=true skips integration tests (*IT) and the containers -->
+        <skipUT>false</skipUT>
+        <skipIT>false</skipIT>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-docker-compose</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- ***************************** SUREFIRE - UNIT TESTS (*Test) ************************************ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <skip>${skipUT}</skip>
+                </configuration>
+            </plugin>
+
+            <!-- ***************************** FAILSAFE - INTEGRATION TESTS (*IT) ****************************** -->
+            <!-- Runs in the integration-test phase, between docker:start and docker:stop. Failures are only
+                 reported in the verify phase, so containers are always stopped even when ITs fail. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <skip>${skipIT}</skip>
+                    <systemPropertyVariables>
+                        <spring.profiles.active>its</spring.profiles.active>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- ***************************** FABRIC8 - DOCKER CONTAINERS FOR ITs ***************************** -->
+            <!-- Also usable standalone: ./mvnw docker:start (then run ITs from the IDE), ./mvnw docker:stop -->
+            <plugin>
+                <groupId>io.fabric8</groupId>
+                <artifactId>docker-maven-plugin</artifactId>
+                <version>${plugin.docker.version}</version>
+                <configuration>
+                    <skip>${skipIT}</skip>
+                    <removeVolumes>true</removeVolumes>
+                    <containerNamePattern>%a</containerNamePattern>
+                    <images>
+                        <image>
+                            <name>${docker-image.postgres}</name>
+                            <alias>booking-system-its-db</alias>
+                            <run>
+                                <env>
+                                    <POSTGRES_DB>${its.db.name}</POSTGRES_DB>
+                                    <POSTGRES_USER>${its.db.user}</POSTGRES_USER>
+                                    <POSTGRES_PASSWORD>${its.db.password}</POSTGRES_PASSWORD>
+                                </env>
+                                <!-- Throwaway DB: skip fsync for speed, keep data in memory -->
+                                <cmd>
+                                    <exec>
+                                        <arg>postgres</arg>
+                                        <arg>-c</arg>
+                                        <arg>fsync=off</arg>
+                                        <arg>-c</arg>
+                                        <arg>synchronous_commit=off</arg>
+                                        <arg>-c</arg>
+                                        <arg>full_page_writes=off</arg>
+                                    </exec>
+                                </cmd>
+                                <tmpfs>
+                                    <mount>/var/lib/postgresql/data</mount>
+                                </tmpfs>
+                                <ports>
+                                    <port>${its.db.port}:5432</port>
+                                </ports>
+                                <wait>
+                                    <!-- Logged only by the final server: the init-phase server doesn't listen on TCP -->
+                                    <log>listening on IPv4 address "0.0.0.0", port 5432</log>
+                                    <time>60000</time>
+                                </wait>
+                            </run>
+                        </image>
+                    </images>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>start-its-containers</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>stop-its-containers</id>
+                        <phase>post-integration-test</phase>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
