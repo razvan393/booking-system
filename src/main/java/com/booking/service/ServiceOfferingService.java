@@ -5,7 +5,7 @@ import com.booking.dto.ServiceResponse;
 import com.booking.exception.ResourceNotFoundException;
 import com.booking.repository.ProviderRepository;
 import com.booking.repository.ServiceOfferingRepository;
-import com.booking.service.mapper.ServiceOfferingMapper;
+import com.booking.mapper.ServiceOfferingMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

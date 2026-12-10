@@ -1,4 +1,4 @@
-package com.booking.service.mapper;
+package com.booking.mapper;
 
 import com.booking.domain.ServiceOffering;
 import com.booking.dto.ServiceResponse;
