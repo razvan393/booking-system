@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Calls GET /providers/{providerId}/services through the full Spring stack
+ * Calls GET /api/providers/{providerId}/services through the full Spring stack
  * (controller → service → repository → Postgres), without starting a real HTTP server.
  * {@code @Transactional} rolls back each test's data afterwards.
  */
@@ -52,7 +52,7 @@ class ServiceOfferingControllerIT {
         coloring.setDescription("Full color with toner");
         services.save(coloring);
 
-        mockMvc.perform(get("/providers/{providerId}/services", salon.getId()))
+        mockMvc.perform(get("/api/providers/{providerId}/services", salon.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].name").value("Coloring"))
@@ -71,7 +71,7 @@ class ServiceOfferingControllerIT {
         retired.setActive(false);
         services.save(retired);
 
-        mockMvc.perform(get("/providers/{providerId}/services", salon.getId()))
+        mockMvc.perform(get("/api/providers/{providerId}/services", salon.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].name").value("Haircut"));
@@ -82,7 +82,7 @@ class ServiceOfferingControllerIT {
         Provider other = provider("dan@barber.example", "Barber Dan");
         services.save(new ServiceOffering(other, "Shave", 20, new BigDecimal("30.00"), "RON"));
 
-        mockMvc.perform(get("/providers/{providerId}/services", salon.getId()))
+        mockMvc.perform(get("/api/providers/{providerId}/services", salon.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
     }
@@ -91,7 +91,7 @@ class ServiceOfferingControllerIT {
     void getServices_withUnknownProvider_shouldReturnNotFound() throws Exception {
         long unknownId = 999_999L;
 
-        mockMvc.perform(get("/providers/{providerId}/services", unknownId))
+        mockMvc.perform(get("/api/providers/{providerId}/services", unknownId))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.detail").value(containsString(String.valueOf(unknownId))));
