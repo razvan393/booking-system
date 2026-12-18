@@ -10,4 +10,6 @@ public interface ProviderStaffRepository extends JpaRepository<ProviderStaff, Lo
     List<ProviderStaff> findByProviderId(Long providerId);
 
     Optional<ProviderStaff> findByProviderIdAndUserId(Long providerId, Long userId);
+
+    boolean existsByProviderIdAndUserId(Long providerId, Long userId);
 }

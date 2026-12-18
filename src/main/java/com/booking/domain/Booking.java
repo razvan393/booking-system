@@ -1,5 +1,6 @@
 package com.booking.domain;
 
+import com.booking.exception.InvalidBookingStatusException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -100,6 +101,22 @@ public class Booking {
         this.currency = service.getCurrency();
         this.startsAt = startsAt;
         this.endsAt = startsAt.plusSeconds(service.getDurationMinutes() * 60L);
+    }
+
+    /** PENDING → CONFIRMED. Done by the provider side. */
+    public void confirm() {
+        if (status != BookingStatus.PENDING) {
+            throw new InvalidBookingStatusException(status, BookingStatus.CONFIRMED);
+        }
+        status = BookingStatus.CONFIRMED;
+    }
+
+    /** PENDING or CONFIRMED → CANCELLED. Frees the slot. */
+    public void cancel() {
+        if (!status.blocksSlot()) {
+            throw new InvalidBookingStatusException(status, BookingStatus.CANCELLED);
+        }
+        status = BookingStatus.CANCELLED;
     }
 
     public Long getId() { return id; }

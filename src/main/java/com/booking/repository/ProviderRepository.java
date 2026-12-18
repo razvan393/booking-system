@@ -10,4 +10,6 @@ public interface ProviderRepository extends JpaRepository<Provider, Long> {
     Optional<Provider> findByUserId(Long userId);
 
     List<Provider> findAllByActiveTrueOrderByBusinessName();
+
+    Optional<Provider> findByIdAndActiveTrue(Long id);
 }

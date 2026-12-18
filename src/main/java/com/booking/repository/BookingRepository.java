@@ -13,6 +13,10 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     List<Booking> findByCustomerIdOrderByStartsAtDesc(Long customerId);
 
+    List<Booking> findByProviderIdOrderByStartsAtAsc(Long providerId);
+
+    List<Booking> findByProviderIdAndStatusOrderByStartsAtAsc(Long providerId, BookingStatus status);
+
     /** Provider bookings in the given statuses overlapping the half-open range [from, to). */
     @Query("""
             select b from Booking b

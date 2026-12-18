@@ -22,6 +22,19 @@ spring:
     compose:
       lifecycle-management: start-only
 
+  mvc:
+    # Spring MVC errors (validation, bad JSON, missing params) as RFC 9457 ProblemDetail bodies.
+    problemdetails:
+      enabled: true
+
+booking:
+  jwt:
+    # HMAC-SHA256 signing key, at least 32 bytes. The default is for local dev only:
+    # set BOOKING_JWT_SECRET in any shared or deployed environment.
+    secret: ${BOOKING_JWT_SECRET:local-dev-only-secret-change-me-0123456789}
+    issuer: booking-system
+    ttl: 1h
+
 server:
   port: 8080
 
